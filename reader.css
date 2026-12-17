@@ -1,0 +1,35 @@
+#focus .book-open{display:flex;align-items:center;justify-content:center;width:100%;float:none;color:white;background:#163b71;border:none;border-radius:8px;margin:0 0 8px;padding:11px 0;gap:10px;font-size:14px}
+#focus .book-open:hover{background:#1957ad}
+#reader{padding:0;border:0;width:96vw;height:94dvh;max-width:none;max-height:none;background:#101c2e;color:#f2f6ff;overflow:hidden;margin:auto;border-radius:15px;font:14px Arial,sans-serif}
+#reader[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#reader::backdrop{background:#050c19cf}
+#reader.wide{width:100vw;height:100dvh;border-radius:0}
+#reader button{float:none;display:inline-grid;place-items:center;min-width:38px;height:36px;padding:0 9px;border-radius:8px;font:600 14px Arial,sans-serif;background:#243550;color:white;border:0}
+#reader button:hover{background:#33537e}
+#reader button:disabled{opacity:.32;cursor:default}
+#reader button:focus-visible{outline:2px solid #9ec7ff}
+#reader .tools{display:flex;align-items:center;gap:7px;padding:10px 18px}
+#reader .book-title{font-weight:700;margin-right:auto}
+#reader .tools button:not(#wide){font-size:20px}
+#reader .stage{position:relative;min-height:0;min-width:0;overflow:hidden;background:#091322}
+#reader .paper{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex}
+#reader .paper.big{touch-action:auto}
+#reader img{display:block;margin:auto;max-width:none;flex:none;object-fit:contain;user-select:none;cursor:zoom-in}
+#reader .big img{cursor:zoom-out}
+#reader .stage button{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:52px;background:#13294ad9;font-size:31px}
+#prevPage{left:10px}#nextPage{right:10px}
+#reader .foot{display:flex;gap:16px;align-items:center;padding:11px 22px;font-variant-numeric:tabular-nums}
+#reader input{flex:1;min-width:0;accent-color:#79afff;cursor:pointer}
+#reader .count{min-width:54px}
+#reader .hint{color:#bfcee4;font-size:12px}
+#reader .load{position:absolute;top:47%;left:50%;transform:translateX(-50%);pointer-events:none}
+@media(max-width:720px),(max-height:520px){
+#reader{width:100vw;height:100dvh;border-radius:0}
+#reader .tools,#reader .foot{padding:6px 9px;gap:4px}
+#reader .book-title{font-size:12px;word-break:keep-all}
+#reader .hint,#reader .extra{display:none}
+#reader button{padding:0 5px;min-width:30px;height:30px;font-size:12px}
+#reader .stage button{width:30px;height:40px;font-size:22px;opacity:.78}
+#prevPage{left:0}#nextPage{right:0}
+}
+@media print{#reader[open]{display:none!important}}
