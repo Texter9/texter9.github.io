@@ -1,11 +1,13 @@
 (()=>{
  const d=document.getElementById('reader'),get=id=>document.getElementById(id)
- const paper=get('paper'),range=get('pageRange'),limit=Number(range.max),wide=get('wide')
- let page=1,zoom=1,start=null,seq=0,ownFull=false
+ const paper=get('paper'),range=get('pageRange'),wide=get('wide')
+ let limit=21,folder="book",page=1,zoom=1,start=null,seq=0,ownFull=false
+ const chunks={}
+ window.portfolioPages={}
  function fit(){
-  const w=Math.min(paper.clientWidth,paper.clientHeight*2400/1698)*zoom
+
   const img=paper.querySelector('img')
-  if(img){img.style.width=w+'px';img.style.height=w*1698/2400+'px'}
+  if(img){const ratio=img.naturalWidth/img.naturalHeight,w=Math.min(paper.clientWidth,paper.clientHeight*ratio)*zoom;img.style.width=w+'px';img.style.height=w/ratio+'px'}
   paper.classList.toggle('big',zoom>1)
   get('zoomReset').textContent=zoom===1?'맞춤':Math.round(zoom*100)+'%'
   get('zoomOut').disabled=zoom<=1;get('zoomIn').disabled=zoom>=4
@@ -23,7 +25,7 @@
   paper.replaceChildren();scale(1)
   get('load').textContent='불러오는 중…'
   const img=new Image()
-  img.alt='한라원앤원타워 분양 상담북 '+page+'쪽'
+  img.alt=d.getAttribute('aria-label')+' '+page+'쪽'
   img.draggable=false
   img.onload=()=>{
    if(token!==seq||!d.open)return
@@ -32,13 +34,26 @@
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:.35},{opacity:1}],{duration:180})
   }
   img.onerror=()=>{if(token===seq)get('load').textContent='페이지를 불러오지 못했습니다.'}
-  img.src='book/'+page+'.webp'
+  const key=folder+'-'+Math.floor((page-1)/8),num=page
+  if(!chunks[key])chunks[key]=new Promise((resolve,reject)=>{
+    const script=document.createElement('script')
+    script.src='pages-'+key+'.js'
+    script.onload=()=>resolve(window.portfolioPages[key])
+    script.onerror=()=>{delete chunks[key];reject()}
+    document.head.append(script)
+  })
+  chunks[key].then(data=>{if(token===seq)img.src=data[num]}).catch(img.onerror)
  }
- function launch(){
+ function launch(key='book'){
+  folder=key
+  const [title,total]={towerplan:['송도 주차타워 사업계획서',41],sdpprofile:['SDP 지명원',18],book:['한라원앤원타워 분양 상담북',21],market:['남동공단 시장조사보고서',52],tax:['세법 관련 교육자료',14],recommend:['고객 맞춤형 지식산업센터 추천 자료',8]}[key]
+  range.max=limit=total
+  d.setAttribute('aria-label',title)
+  d.querySelector('.book-title').textContent=title
   if(!d.open)d.showModal()
   show(1)
  }
- document.getElementById('focus').addEventListener('click',e=>{if(e.target.closest('.book-open'))launch()})
+ document.getElementById('focus').addEventListener('click',e=>{const b=e.target.closest('.book-open');if(b)launch(b.dataset.deck)})
  get('prevPage').onclick=()=>show(page-1)
  get('nextPage').onclick=()=>show(page+1)
  range.oninput=()=>show(+range.value)
