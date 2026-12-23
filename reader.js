@@ -34,6 +34,7 @@
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:.35},{opacity:1}],{duration:180})
   }
   img.onerror=()=>{if(token===seq)get('load').textContent='페이지를 불러오지 못했습니다.'}
+  if(folder==='festival'){img.src='festival-'+page+'.webp';return}
   const key=folder+'-'+Math.floor((page-1)/8),num=page
   if(!chunks[key])chunks[key]=new Promise((resolve,reject)=>{
     const script=document.createElement('script')
@@ -43,10 +44,11 @@
     document.head.append(script)
   })
   chunks[key].then(data=>{if(token===seq)img.src=data[num]}).catch(img.onerror)
+ 
  }
  function launch(key='book'){
   folder=key
-  const [title,total]={towerplan:['송도 주차타워 사업계획서',41],sdpprofile:['SDP 지명원',18],book:['한라원앤원타워 분양 상담북',21],market:['남동공단 시장조사보고서',52],tax:['세법 관련 교육자료',14],recommend:['고객 맞춤형 지식산업센터 추천 자료',8]}[key]
+  const [title,total]={festival:['송도 청춘지구 벚꽃 페스티벌 결과보고서',50],towerplan:['송도 주차타워 사업계획서',41],sdpprofile:['SDP 지명원',18],book:['한라원앤원타워 분양 상담북',21],market:['남동공단 시장조사보고서',52],tax:['세법 관련 교육자료',14],recommend:['고객 맞춤형 지식산업센터 추천 자료',8]}[key]
   range.max=limit=total
   d.setAttribute('aria-label',title)
   d.querySelector('.book-title').textContent=title
